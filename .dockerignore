@@ -1,0 +1,14 @@
+.venv
+.git
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+.env
+tests/
+users.json
+users_dump.json
+aligner.py
+phrases.py
+userdb.py
+requirements.txt
