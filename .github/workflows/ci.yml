@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    name: Lint, Test & Docker Build Check
+    runs-on: ubuntu-latest
+    # Configure "Required reviewers" on the `ci` environment in GitHub Settings
+    # to require manual approval before PR checks run.
+    environment: ci
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Lint with ruff
+        run: uv run ruff check src tests
+
+      - name: Type check with ty
+        run: uv run ty check src tests
+
+      - name: Run tests
+        run: uv run pytest -v
+
+      - name: Verify Docker image builds (no push)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: false
