@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Any
 from unittest.mock import AsyncMock
 
 from telegram import Chat, User
@@ -178,7 +179,7 @@ async def test_member_join_leave_and_chat_member_updates() -> None:
         assert db.get_chat_member_ids(-100) == []
 
         # ChatMemberHandler update: joined then banned
-        cm_join = SimpleNamespace(
+        cm_join: Any = SimpleNamespace(
             chat_member=SimpleNamespace(
                 chat=chat,
                 new_chat_member=SimpleNamespace(status=ChatMemberStatus.MEMBER, user=alice),
@@ -187,7 +188,7 @@ async def test_member_join_leave_and_chat_member_updates() -> None:
         await on_chat_member_update(cm_join, ctx)
         assert db.get_chat_member_ids(-100) == [1]
 
-        cm_ban = SimpleNamespace(
+        cm_ban: Any = SimpleNamespace(
             chat_member=SimpleNamespace(
                 chat=chat,
                 new_chat_member=SimpleNamespace(status=ChatMemberStatus.BANNED, user=alice),
